@@ -38,7 +38,7 @@ function injectSharedComponents() {
   const footerHTML = `
     <footer class="bg-navy text-white mt-24 py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
           <div class="col-span-1 md:col-span-1">
             <div class="flex items-center gap-2 mb-6">
               <div class="w-8 h-8 bg-teal rounded-sm flex items-center justify-center">
@@ -46,7 +46,7 @@ function injectSharedComponents() {
               </div>
               <span class="font-heading font-bold text-2xl text-white tracking-tight">Financial Quest</span>
             </div>
-            <p class="text-gray-400 text-sm">Empowering your financial future through holistic planning and strategic investing.</p>
+            <p class="text-gray-400 text-sm">Plain-language education and calculators for insurance, investments, retirement, taxes, and estate planning.</p>
           </div>
           <div>
             <h4 class="font-heading text-lg mb-4 text-teal">Services</h4>
@@ -67,17 +67,10 @@ function injectSharedComponents() {
               <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
             </ul>
           </div>
-          <div>
-            <h4 class="font-heading text-lg mb-4 text-teal">Legal</h4>
-            <ul class="space-y-2 text-sm text-gray-400">
-              <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
-              <li><a href="#" class="hover:text-white transition-colors">Form ADV</a></li>
-            </ul>
-          </div>
         </div>
         <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm text-gray-500">
-          <p>&copy; ${new Date().getFullYear()} Financial Quest. All rights reserved. Not affiliated with AssetMark.</p>
+          <p class="max-w-3xl mx-auto mb-4">Financial Quest provides general educational information and calculators. It is not financial, tax, or legal advice, and using this site does not create an advisory relationship. Talk with a qualified professional about your own situation before making financial decisions.</p>
+          <p>&copy; ${new Date().getFullYear()} Financial Quest. All rights reserved.</p>
         </div>
       </div>
     </footer>
@@ -98,7 +91,7 @@ function injectSharedComponents() {
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
           </div>
           <h2 class="text-2xl font-heading text-white font-bold" id="modalTitle">Unlock Your Full Report</h2>
-          <p class="text-teal mt-2 text-sm">Where should we send your automated analysis and connect you with a vetted partner?</p>
+          <p class="text-teal mt-2 text-sm">Where should we send your report?</p>
         </div>
         <div class="p-8">
           <form id="leadForm" onsubmit="handleLeadSubmit(event)" class="space-y-4">
@@ -127,7 +120,6 @@ function injectSharedComponents() {
               <span>Unlock Report Now</span>
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
             </button>
-            <p class="text-xs text-center text-gray-500 mt-4">By unlocking, you agree to our privacy policy. We protect your data.</p>
           </form>
           
           <div id="leadSuccess" class="hidden text-center py-8">
