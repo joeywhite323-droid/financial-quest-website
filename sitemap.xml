@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: replace https://example.com with the site's real base URL once confirmed, and add a "Sitemap: <base>/sitemap.xml" line to robots.txt. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/about.html</loc></url>
+  <url><loc>https://example.com/approach.html</loc></url>
+  <url><loc>https://example.com/article-6040-portfolio-2026.html</loc></url>
+  <url><loc>https://example.com/article-insurance-2026.html</loc></url>
+  <url><loc>https://example.com/article-life-insurance-guide-2026.html</loc></url>
+  <url><loc>https://example.com/article-probate-basics-2026.html</loc></url>
+  <url><loc>https://example.com/article-returns-vs-inflation-2026.html</loc></url>
+  <url><loc>https://example.com/article-social-security-claiming-2026.html</loc></url>
+  <url><loc>https://example.com/article-tax-code-changes-2026.html</loc></url>
+  <url><loc>https://example.com/article-yield-curve-inversions-2026.html</loc></url>
+  <url><loc>https://example.com/contact.html</loc></url>
+  <url><loc>https://example.com/estate.html</loc></url>
+  <url><loc>https://example.com/index.html</loc></url>
+  <url><loc>https://example.com/insights.html</loc></url>
+  <url><loc>https://example.com/insurance.html</loc></url>
+  <url><loc>https://example.com/investments.html</loc></url>
+  <url><loc>https://example.com/library.html</loc></url>
+  <url><loc>https://example.com/retirement.html</loc></url>
+  <url><loc>https://example.com/taxes.html</loc></url>
+</urlset>
