@@ -15,23 +15,44 @@ function injectSharedComponents() {
           
           <!-- Navigation -->
           <nav class="hidden lg:block mx-4">
-            <ul class="flex xl:space-x-6 lg:space-x-4 text-xs xl:text-sm">
-              <li><a href="insurance.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Insurance Planning</a></li>
-              <li><a href="investments.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Investment Planning</a></li>
-              <li><a href="retirement.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Retirement Planning</a></li>
-              <li><a href="taxes.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Tax Planning</a></li>
-              <li><a href="estate.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Estate Planning</a></li>
+            <ul class="flex xl:space-x-5 lg:space-x-3 text-xs xl:text-sm">
+              <li><a href="insurance.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Insurance</a></li>
+              <li><a href="investments.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Investments</a></li>
+              <li><a href="retirement.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Retirement</a></li>
+              <li><a href="taxes.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Taxes</a></li>
+              <li><a href="estate.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Estate</a></li>
+              <li><a href="library.html" class="text-teal hover:text-navy font-semibold transition-colors whitespace-nowrap">Library</a></li>
+              <li><a href="about.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">About</a></li>
+              <li><a href="contact.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Contact</a></li>
             </ul>
           </nav>
 
+          <!-- Mobile menu button -->
+          <button id="mobileMenuButton" class="lg:hidden text-navy p-2" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileMenu()">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+
           <!-- CTA -->
-          <div class="hidden md:flex">
+          <div class="hidden xl:flex">
             <a href="#leads" onclick="openLeadModal('Strategy Session')" class="bg-teal hover:bg-teal/90 text-white px-6 py-2.5 rounded shadow-lg transform transition hover:-translate-y-0.5 font-medium">
               Book a Strategy Session
             </a>
           </div>
         </div>
       </div>
+      <!-- Mobile menu -->
+      <nav id="mobileMenu" class="hidden lg:hidden border-t border-gray-200 bg-white">
+        <ul class="px-4 py-4 space-y-3 text-base">
+          <li><a href="insurance.html" class="block text-charcoal hover:text-teal font-medium">Insurance</a></li>
+          <li><a href="investments.html" class="block text-charcoal hover:text-teal font-medium">Investments</a></li>
+          <li><a href="retirement.html" class="block text-charcoal hover:text-teal font-medium">Retirement</a></li>
+          <li><a href="taxes.html" class="block text-charcoal hover:text-teal font-medium">Taxes</a></li>
+          <li><a href="estate.html" class="block text-charcoal hover:text-teal font-medium">Estate</a></li>
+          <li><a href="library.html" class="block text-teal font-semibold">Library</a></li>
+          <li><a href="about.html" class="block text-charcoal hover:text-teal font-medium">About</a></li>
+          <li><a href="contact.html" class="block text-charcoal hover:text-teal font-medium">Contact</a></li>
+        </ul>
+      </nav>
     </header>
   `;
 
@@ -63,7 +84,7 @@ function injectSharedComponents() {
             <ul class="space-y-2 text-sm text-gray-400">
               <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
               <li><a href="approach.html" class="hover:text-white transition-colors">Our Approach</a></li>
-              <li><a href="insights.html" class="hover:text-white transition-colors">Insights</a></li>
+              <li><a href="library.html" class="hover:text-white transition-colors">Article Library</a></li>
               <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
             </ul>
           </div>
@@ -140,6 +161,13 @@ function injectSharedComponents() {
   document.body.insertAdjacentHTML('afterbegin', headerHTML);
   document.body.insertAdjacentHTML('beforeend', footerHTML);
   document.body.insertAdjacentHTML('beforeend', leadModalHTML);
+}
+
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const isHidden = menu.classList.toggle('hidden');
+  button.setAttribute('aria-expanded', String(!isHidden));
 }
 
 // Global Modal State Tracking

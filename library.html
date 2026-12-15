@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article Library | Financial Quest</title>
+  <meta name="description" content="Every Financial Quest article in one place: plain-language guides on insurance, investments, retirement, taxes, and estate planning.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0A192F',
+            charcoal: '#334155',
+            teal: '#14B8A6',
+            light: '#F8FAFC'
+          },
+          fontFamily: {
+            heading: ['Merriweather', 'serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:wght@300;400;700;900&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #334155;
+    }
+    h1, h2, h3, h4, h5, h6, .font-heading {
+      font-family: 'Merriweather', serif;
+    }
+    .hero-bg {
+      background-image: linear-gradient(rgba(10, 25, 47, 0.95), rgba(10, 25, 47, 0.85)), url('img/landing_hero.png');
+      background-size: cover;
+      background-position: center bottom;
+    }
+    .article-card {
+      transition: all 0.3s ease;
+    }
+    .article-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(20, 184, 166, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    }
+    .article-image {
+      transition: transform 0.5s ease;
+    }
+    .article-card:hover .article-image {
+      transform: scale(1.05);
+    }
+  </style>
+  <script src="js/shared.js" defer></script>
+</head>
+<body class="pt-20">
+
+  <section class="hero-bg text-white py-16 md:py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <h1 class="text-4xl md:text-5xl font-heading font-black leading-tight mb-4">Article <span class="text-teal">Library</span>.</h1>
+      <p class="text-xl text-gray-300 font-light max-w-2xl mx-auto">
+        Every article we publish, in one place. Pick a topic or search for what you need.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+    <div class="flex flex-col md:flex-row md:items-center gap-4">
+      <div id="topicFilters" class="flex flex-wrap gap-2"></div>
+      <div class="md:ml-auto w-full md:w-72">
+        <label for="librarySearch" class="sr-only">Search articles</label>
+        <input id="librarySearch" type="search" placeholder="Search articles..."
+               class="w-full px-4 py-2.5 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-colors">
+      </div>
+    </div>
+    <p id="libraryCount" class="text-sm text-gray-500 mt-4"></p>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div id="libraryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    <p id="libraryEmpty" class="hidden text-center text-charcoal py-16">
+      No articles match that search yet. Try a different word, or browse a topic above.
+    </p>
+  </section>
+
+  <script>
+    // Article library index.
+    // To add a new article, add one line to this list (newest first):
+    // { title, description, topic, date, url, image, alt }
+    // topic must be one of: Insurance, Investments, Retirement, Taxes, Estate
+    const ARTICLES = [
+      { title: "When the Tax Code Changes: What to Review", description: "How changes to the tax code could affect investors in the middle and upper income brackets, and what to review when rules change.", topic: "Taxes", date: "October 12, 2026", url: "article-tax-code-changes-2026.html", image: "img/art_taxes.png", alt: "Tax planning documents" },
+      { title: "Yield Curve Inversions, Explained", description: "What a yield curve inversion is, what it has and has not predicted historically, and how investors can think about it.", topic: "Investments", date: "September 28, 2026", url: "article-yield-curve-inversions-2026.html", image: "img/art_retirement.png", alt: "Yield curve chart" },
+      { title: "Probate: What It Is and How Assets Can Pass Outside It", description: "What probate is, which assets go through it, and the common ways assets pass to family outside the court process.", topic: "Estate", date: "September 14, 2026", url: "article-probate-basics-2026.html", image: "img/art_estate.png", alt: "Estate planning documents" },
+      { title: "Rethinking the 60/40 Portfolio", description: "Is the traditional stock-to-bond split still enough? A look at what else investors consider for cushioning downturns.", topic: "Investments", date: "August 30, 2026", url: "article-6040-portfolio-2026.html", image: "img/art_investments.png", alt: "Asset allocation chart" },
+      { title: "Are Your Returns Keeping Up With Inflation?", description: "How to compare your portfolio returns with inflation, including housing costs in your area.", topic: "Investments", date: "August 12, 2026", url: "article-returns-vs-inflation-2026.html", image: "img/art_financial.png", alt: "Comparing investment returns with inflation" },
+      { title: "The 2026 Investor's Guide to Life Insurance: Building a Solid Financial Foundation", description: "How life insurance fits into a financial plan, and the basics to understand before you buy.", topic: "Insurance", date: "April 17, 2026", url: "article-life-insurance-guide-2026.html", image: "img/art_life_insurance.png", alt: "Life insurance planning" },
+      { title: "Protecting Your Peace of Mind: Why Insurance Is the Secret Hero of Your 2026 Financial Plan", description: "Why insurance belongs in a financial plan, and how to think about the coverage you already have.", topic: "Insurance", date: "April 17, 2026", url: "article-insurance-2026.html", image: "img/thumb1.png", alt: "Insurance coverage" }
+    ];
+
+    const TOPICS = ["All", "Insurance", "Investments", "Retirement", "Taxes", "Estate"];
+    let activeTopic = "All";
+
+    const grid = document.getElementById('libraryGrid');
+    const empty = document.getElementById('libraryEmpty');
+    const count = document.getElementById('libraryCount');
+    const searchInput = document.getElementById('librarySearch');
+    const filterBar = document.getElementById('topicFilters');
+
+    function cardHTML(article) {
+      return `
+      <a href="${article.url}" class="bg-white rounded-xl overflow-hidden border border-slate-200 article-card group block">
+        <div class="relative overflow-hidden h-48">
+          <img src="${article.image}" alt="${article.alt}" class="w-full h-full object-cover article-image">
+          <div class="absolute top-4 left-4 bg-teal text-white text-xs font-bold px-2 py-1 rounded shadow">${article.topic}</div>
+        </div>
+        <div class="p-6">
+          <p class="text-xs text-gray-400 mb-2 font-medium tracking-wider uppercase">${article.date}</p>
+          <h3 class="text-xl font-heading font-bold text-navy mb-3 group-hover:text-teal transition-colors">${article.title}</h3>
+          <p class="text-sm text-charcoal mb-4 line-clamp-3">${article.description}</p>
+          <span class="text-teal text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">Read Article <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></span>
+        </div>
+      </a>`;
+    }
+
+    function renderFilters() {
+      filterBar.innerHTML = TOPICS.map(topic => {
+        const active = topic === activeTopic;
+        const classes = active
+          ? "bg-navy text-white border-navy"
+          : "bg-white text-charcoal border-slate-300 hover:border-teal hover:text-teal";
+        return `<button type="button" data-topic="${topic}" class="px-4 py-2 rounded-full border text-sm font-medium transition-colors ${classes}">${topic}</button>`;
+      }).join('');
+      filterBar.querySelectorAll('button').forEach(button => {
+        button.addEventListener('click', () => {
+          activeTopic = button.dataset.topic;
+          renderFilters();
+          renderArticles();
+        });
+      });
+    }
+
+    function renderArticles() {
+      const query = searchInput.value.trim().toLowerCase();
+      const matches = ARTICLES.filter(article => {
+        const topicMatch = activeTopic === "All" || article.topic === activeTopic;
+        const textMatch = !query ||
+          article.title.toLowerCase().includes(query) ||
+          article.description.toLowerCase().includes(query) ||
+          article.topic.toLowerCase().includes(query);
+        return topicMatch && textMatch;
+      });
+      grid.innerHTML = matches.map(cardHTML).join('');
+      empty.classList.toggle('hidden', matches.length > 0);
+      count.textContent = matches.length === ARTICLES.length
+        ? `Showing all ${ARTICLES.length} articles`
+        : `Showing ${matches.length} of ${ARTICLES.length} articles`;
+    }
+
+    searchInput.addEventListener('input', renderArticles);
+    renderFilters();
+    renderArticles();
+  </script>
+
+</body>
+</html>
