@@ -14,45 +14,63 @@ function injectSharedComponents() {
           </div>
           
           <!-- Navigation -->
-          <nav class="hidden lg:block mx-4">
-            <ul class="flex xl:space-x-5 lg:space-x-3 text-xs xl:text-sm">
-              <li><a href="insurance.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Insurance</a></li>
-              <li><a href="investments.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Investments</a></li>
-              <li><a href="retirement.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Retirement</a></li>
-              <li><a href="taxes.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Taxes</a></li>
-              <li><a href="estate.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Estate</a></li>
+          <nav class="hidden md:block mx-4">
+            <ul class="flex items-center space-x-6 text-sm">
               <li><a href="library.html" class="text-teal hover:text-navy font-semibold transition-colors whitespace-nowrap">Library</a></li>
               <li><a href="about.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">About</a></li>
               <li><a href="contact.html" class="text-charcoal hover:text-teal font-medium transition-colors whitespace-nowrap">Contact</a></li>
             </ul>
           </nav>
 
-          <!-- Mobile menu button -->
-          <button id="mobileMenuButton" class="lg:hidden text-navy p-2" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileMenu()">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-          </button>
+          <div class="flex items-center gap-2">
+            <!-- Waffle (topics) menu button -->
+            <button id="waffleButton" type="button" class="flex items-center gap-2 text-navy hover:text-teal font-medium px-3 py-2 rounded border border-gray-200 hover:border-teal transition-colors" aria-label="Open topics menu" aria-haspopup="true" aria-expanded="false" aria-controls="waffleMenu" onclick="toggleWaffleMenu(event)">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
+              <span class="hidden sm:inline">Topics</span>
+            </button>
 
           <!-- CTA -->
-          <div class="hidden xl:flex">
+          <div class="hidden lg:flex">
             <a href="#leads" onclick="openLeadModal('Strategy Session')" class="bg-teal hover:bg-teal/90 text-white px-6 py-2.5 rounded shadow-lg transform transition hover:-translate-y-0.5 font-medium">
               Book a Strategy Session
             </a>
           </div>
+          </div>
         </div>
       </div>
-      <!-- Mobile menu -->
-      <nav id="mobileMenu" class="hidden lg:hidden border-t border-gray-200 bg-white">
-        <ul class="px-4 py-4 space-y-3 text-base">
-          <li><a href="insurance.html" class="block text-charcoal hover:text-teal font-medium">Insurance</a></li>
-          <li><a href="investments.html" class="block text-charcoal hover:text-teal font-medium">Investments</a></li>
-          <li><a href="retirement.html" class="block text-charcoal hover:text-teal font-medium">Retirement</a></li>
-          <li><a href="taxes.html" class="block text-charcoal hover:text-teal font-medium">Taxes</a></li>
-          <li><a href="estate.html" class="block text-charcoal hover:text-teal font-medium">Estate</a></li>
-          <li><a href="library.html" class="block text-teal font-semibold">Library</a></li>
-          <li><a href="about.html" class="block text-charcoal hover:text-teal font-medium">About</a></li>
-          <li><a href="contact.html" class="block text-charcoal hover:text-teal font-medium">Contact</a></li>
-        </ul>
-      </nav>
+      <!-- Waffle (topics) menu panel -->
+      <div id="waffleMenu" class="hidden absolute right-4 lg:right-8 top-20 mt-2 w-[min(92vw,42rem)] bg-white border border-gray-200 rounded-xl shadow-2xl p-4 sm:p-6" role="menu" aria-label="Topics">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <a href="insurance.html" role="menuitem" class="block rounded-lg border border-slate-200 hover:border-teal hover:bg-light p-4 transition-colors">
+            <span class="font-heading font-bold text-navy block mb-1">Insurance</span>
+            <span class="text-sm text-charcoal">Coverage basics and checking for gaps.</span>
+          </a>
+          <a href="investments.html" role="menuitem" class="block rounded-lg border border-slate-200 hover:border-teal hover:bg-light p-4 transition-colors">
+            <span class="font-heading font-bold text-navy block mb-1">Investments</span>
+            <span class="text-sm text-charcoal">Portfolios, risk, and returns explained.</span>
+          </a>
+          <a href="retirement.html" role="menuitem" class="block rounded-lg border border-slate-200 hover:border-teal hover:bg-light p-4 transition-colors">
+            <span class="font-heading font-bold text-navy block mb-1">Retirement</span>
+            <span class="text-sm text-charcoal">Timelines and turning savings into income.</span>
+          </a>
+          <a href="taxes.html" role="menuitem" class="block rounded-lg border border-slate-200 hover:border-teal hover:bg-light p-4 transition-colors">
+            <span class="font-heading font-bold text-navy block mb-1">Taxes</span>
+            <span class="text-sm text-charcoal">Brackets, accounts, and keeping more of what you earn.</span>
+          </a>
+          <a href="estate.html" role="menuitem" class="block rounded-lg border border-slate-200 hover:border-teal hover:bg-light p-4 transition-colors">
+            <span class="font-heading font-bold text-navy block mb-1">Estate</span>
+            <span class="text-sm text-charcoal">Wills, trusts, and beneficiaries.</span>
+          </a>
+          <a href="library.html" role="menuitem" class="block rounded-lg border border-teal bg-teal/10 hover:bg-teal/20 p-4 transition-colors">
+            <span class="font-heading font-bold text-navy block mb-1">Library</span>
+            <span class="text-sm text-charcoal">All of our articles in one place.</span>
+          </a>
+        </div>
+        <div class="flex gap-6 mt-4 pt-4 border-t border-gray-100 text-sm md:hidden">
+          <a href="about.html" class="text-charcoal hover:text-teal font-medium">About</a>
+          <a href="contact.html" class="text-charcoal hover:text-teal font-medium">Contact</a>
+        </div>
+      </div>
     </header>
   `;
 
@@ -163,12 +181,34 @@ function injectSharedComponents() {
   document.body.insertAdjacentHTML('beforeend', leadModalHTML);
 }
 
-function toggleMobileMenu() {
-  const menu = document.getElementById('mobileMenu');
-  const button = document.getElementById('mobileMenuButton');
+function toggleWaffleMenu(event) {
+  if (event) event.stopPropagation();
+  const menu = document.getElementById('waffleMenu');
+  const button = document.getElementById('waffleButton');
   const isHidden = menu.classList.toggle('hidden');
   button.setAttribute('aria-expanded', String(!isHidden));
+  button.setAttribute('aria-label', isHidden ? 'Open topics menu' : 'Close topics menu');
 }
+
+function closeWaffleMenu() {
+  const menu = document.getElementById('waffleMenu');
+  const button = document.getElementById('waffleButton');
+  if (!menu || menu.classList.contains('hidden')) return;
+  menu.classList.add('hidden');
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-label', 'Open topics menu');
+}
+
+document.addEventListener('click', (event) => {
+  const menu = document.getElementById('waffleMenu');
+  if (menu && !menu.classList.contains('hidden') && !menu.contains(event.target)) {
+    closeWaffleMenu();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeWaffleMenu();
+});
 
 // Global Modal State Tracking
 let currentToolContext = "";
